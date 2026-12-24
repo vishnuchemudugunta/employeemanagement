@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}
+ employee_detail
+{% endblock %}
+
+
+{% block body %}
+{% if employee %}
+<div id="center" class="d-flex justify-content-center ">
+    <div class="post-section text-center">
+    <h1 class="text-center" >Employee-Details</h1>
+    <br>
+    <h1 class="img-rounded" style=" display: flex;justify-content: center;"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG7C-2p6CLl0E_XEIi3QsSb3Yg980_DrvEVIG0H9magQ&s=10" alt="" width="150px" height="150px"></h1>
+     <h1>{{employee.name}}</h1>
+    <br>
+    
+   <h1>employee_id :{{employee.id}}</h1>
+   
+   <h1>employee_city :{{employee.city}}</h1>
+   
+   <h1>employee_salary :{{employee.salary}}</h1>
+    <h1 class="text-center">
+    <a href="{% url 'list' %}" class="btn btn-warning">Go Back</a>
+   </h1>
+   </div>
+
+</div>
+{% elif message %}
+{{message}}
+{% endif %}
+{% endblock %}

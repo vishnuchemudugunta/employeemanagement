@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load crispy_forms_filters %}
+{% block title %}
+ employee_delete
+{% endblock %}
+
+
+{% block body %}
+{% if employee %}
+<div class="d-flex justify-content-center">
+    <div class="post-section" style="padding: 30px; text-align: center;">
+     <form method="post">
+        {% csrf_token %}
+        <h1 class="text-center" style="background-color: rgb(204, 55, 55); border-radius: 10px; margin-bottom: 20px;" >employee-delete</h1>
+
+        <h4 class="text-center">are you sure want to delete {{employee.name}} profile ?</h4>
+        <h4 class="text-center">
+        <a href="{% url 'list' %}" class="btn btn-warning">cancel</a>
+        <input type="submit" value="delete" class="btn btn-danger ms-4">
+        </h4>
+     </form>
+      
+    </div>
+</div>
+{% elif message %}
+{{message}}
+{% endif %}
+{% endblock %}
